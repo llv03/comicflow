@@ -249,11 +249,10 @@ resetTimer();
 if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', resetTimer);
 else if (reduceMotion.addListener) reduceMotion.addListener(resetTimer);
 
-imgs.forEach(img => {
-  img.addEventListener('click', () => {
-    lbImg.src = img.src;
-    lightbox.classList.add('open');
-  });
+document.getElementById('carousel').addEventListener('click', () => {
+  lbImg.src = imgs[current].src;
+  lbImg.alt = imgs[current].alt;
+  lightbox.classList.add('open');
 });
 
 lightbox.addEventListener('click', (e) => {
