@@ -12,10 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,900;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-html{
-  -webkit-text-size-adjust:100%;
-  text-size-adjust:100%;
-}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{min-height:100%;min-height:100dvh}
 body{
   background:#12121a;color:#fff;font-family:'DM Sans',system-ui,sans-serif;
@@ -40,30 +37,18 @@ a{color:#ccc;text-decoration:none;transition:color .15s}
 .hero{
   display:flex;align-items:center;justify-content:center;
   gap:clamp(28px,4vw,52px);
-  width:100%;max-width:1080px;
+  width:100%;max-width:1200px;
 }
 
-/* Left */
-.left{flex:0 1 auto;min-width:0;max-width:560px}
-.brand{
-  display:flex;align-items:center;gap:14px;margin-bottom:22px;
-}
+.left{flex:0 1 auto;min-width:0;max-width:480px}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:22px}
 .brand-mark{
-  width:52px;height:52px;border-radius:14px;
-  object-fit:contain;
+  width:52px;height:52px;border-radius:14px;object-fit:contain;
   background:rgba(255,255,255,.04);
   box-shadow:0 10px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.09);
 }
-.brand-title{
-  font-family:'DM Sans',system-ui,sans-serif;
-  font-weight:600;font-size:1.2rem;letter-spacing:.04em;
-  color:#ececec;text-transform:uppercase;
-}
-.left h1{
-  font-family:'Playfair Display',serif;
-  font-weight:900;font-size:clamp(2.75rem,5.2vw,4.75rem);
-  line-height:1.06;letter-spacing:-.03em;color:#fff;
-}
+.brand-title{font-family:'DM Sans',system-ui,sans-serif;font-weight:600;font-size:1.2rem;letter-spacing:.04em;color:#ececec;text-transform:uppercase}
+.left h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.75rem,5.2vw,4.75rem);line-height:1.06;letter-spacing:-.03em;color:#fff}
 .left h1 em{font-style:italic;font-weight:700;color:#999}
 .left p{color:#aaa;font-size:clamp(1.05rem,1.35vw,1.2rem);margin-top:22px;max-width:440px;line-height:1.75}
 .left ul{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:10px}
@@ -72,25 +57,22 @@ a{color:#ccc;text-decoration:none;transition:color .15s}
 .cta{margin-top:34px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:14px 30px;border-radius:9px;font-size:.95rem;font-weight:600;border:none;cursor:pointer;transition:all .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn-w{background:#fff;color:#000}
-@media(hover:hover){
-  .btn-w:hover{opacity:.85;transform:translateY(-1px)}
-  .btn-o:hover{border-color:#fff;color:#fff;transform:translateY(-1px)}
-}
+@media(hover:hover){.btn-w:hover{opacity:.85;transform:translateY(-1px)}}
 
 /* Right - carousel */
 .right{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:20px}
 .carousel{
-  --phone-w:min(260px,calc(100vw - 40px));
-  position:relative;width:var(--phone-w);
-  height:min(520px,min(72dvh,calc(var(--phone-w) * 2)));
-  background:#181820;border-radius:24px;
+  --mac-w:min(560px,calc(100vw - 40px));
+  position:relative;width:var(--mac-w);
+  height:calc(var(--mac-w) * 0.625);
+  background:#181820;border-radius:14px;
 }
 .carousel img{
   position:absolute;top:0;left:0;
   width:100%;height:100%;
-  object-fit:contain;
+  object-fit:cover;
   object-position:center top;
-  border-radius:24px;
+  border-radius:14px;
   border:1.5px solid rgba(255,255,255,.08);
   box-shadow:0 24px 60px rgba(0,0,0,.7);
   opacity:0;transition:opacity .4s ease,transform .4s ease;
@@ -101,20 +83,13 @@ a{color:#ccc;text-decoration:none;transition:color .15s}
 .dots{display:flex;gap:2px;align-items:center;justify-content:center;flex-wrap:wrap;padding:4px 0}
 .dot{
   width:44px;min-width:44px;height:44px;min-height:44px;
-  cursor:pointer;transition:transform .25s,opacity .25s;
-  border:none;padding:0;background:transparent;
+  cursor:pointer;border:none;padding:0;background:transparent;
   display:inline-flex;align-items:center;justify-content:center;
   -webkit-tap-highlight-color:transparent;
 }
-.dot::before{
-  content:'';width:10px;height:10px;border-radius:50%;
-  background:rgba(255,255,255,.25);
-  transition:background .25s,transform .25s;
-}
+.dot::before{content:'';width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .25s,transform .25s}
 .dot.active::before{background:#fff;transform:scale(1.15)}
-@media(hover:hover){
-  .dot:hover::before{background:rgba(255,255,255,.55)}
-}
+@media(hover:hover){.dot:hover::before{background:rgba(255,255,255,.55)}}
 
 /* Lightbox */
 .lightbox{
@@ -125,23 +100,15 @@ a{color:#ccc;text-decoration:none;transition:color .15s}
   cursor:pointer;
 }
 .lightbox.open{display:flex}
-.lightbox img{
-  max-height:90vh;max-width:90vw;
-  border-radius:20px;
-  box-shadow:0 0 80px rgba(0,0,0,.8);
-  cursor:default;
-}
+.lightbox img{max-height:90vh;max-width:90vw;border-radius:12px;box-shadow:0 0 80px rgba(0,0,0,.8);cursor:default}
 .lightbox .close{
   position:absolute;top:max(16px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));
   min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center;
-  font-size:1.6rem;color:#999;
-  cursor:pointer;transition:color .15s;
-  background:none;border:none;font-family:inherit;
-  -webkit-tap-highlight-color:transparent;
+  font-size:1.6rem;color:#999;cursor:pointer;transition:color .15s;
+  background:none;border:none;font-family:inherit;-webkit-tap-highlight-color:transparent;
 }
 @media(hover:hover){.lightbox .close:hover{color:#fff}}
 
-/* Footer */
 footer{
   position:fixed;bottom:0;left:0;right:0;
   padding:16px max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
@@ -155,11 +122,8 @@ footer .links{display:flex;gap:16px}
 footer .links a{font-size:.75rem;color:#666;padding:10px 6px;margin:-10px -6px;border-radius:6px}
 @media(hover:hover){footer .links a:hover{color:#ccc}}
 
-/* Responsive */
-@media(max-width:1024px){
-  .hero{max-width:100%;gap:clamp(24px,3vw,40px)}
-}
-@media(max-width:860px){
+@media(max-width:1024px){.hero{max-width:100%;gap:clamp(24px,3vw,40px)}}
+@media(max-width:900px){
   .page{padding-top:max(28px,env(safe-area-inset-top));padding-bottom:max(100px,calc(88px + env(safe-area-inset-bottom)))}
   .hero{flex-direction:column;gap:32px;text-align:center}
   .left{max-width:min(520px,100%);text-align:center;margin-inline:auto}
@@ -168,20 +132,19 @@ footer .links a{font-size:.75rem;color:#666;padding:10px 6px;margin:-10px -6px;b
   .left ul{align-items:flex-start;max-width:min(400px,100%);margin-inline:auto;text-align:left}
   .cta{justify-content:center}
   .right{flex:none;width:100%}
-  .carousel{--phone-w:min(240px,calc(100vw - 56px));border-radius:20px}
-  .carousel img{border-radius:20px}
-  footer{padding:12px max(20px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-right))}
+  .carousel{--mac-w:min(520px,calc(100vw - 48px));border-radius:10px}
+  .carousel img{border-radius:10px}
 }
 @media(max-width:480px){
   .page{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
   .left h1{font-size:clamp(2rem,9vw,2.75rem)}
   .cta{flex-direction:column;align-items:stretch}
   .cta .btn{justify-content:center;width:100%}
-  .carousel{--phone-w:min(220px,calc(100vw - 40px))}
+  .carousel{--mac-w:min(400px,calc(100vw - 32px))}
 }
 @media(max-width:380px){
   .brand-title{font-size:1.05rem}
-  .carousel{--phone-w:min(200px,calc(100vw - 32px))}
+  .carousel{--mac-w:calc(100vw - 24px)}
 }
 @media(max-height:700px){
   .left h1{font-size:clamp(1.85rem,5vw,2.5rem)}
@@ -189,20 +152,13 @@ footer .links a{font-size:.75rem;color:#666;padding:10px 6px;margin:-10px -6px;b
   .left ul{margin-top:16px;gap:6px}
   .left ul li{font-size:.95rem}
   .cta{margin-top:20px}
-  .carousel{height:min(400px,min(58dvh,calc(var(--phone-w) * 2)))}
   .brand{margin-bottom:14px}
   .brand-mark{width:44px;height:44px}
+  .carousel{height:calc(var(--mac-w) * 0.55)}
 }
-@media(max-height:700px) and (max-width:860px){
-  .page{padding-top:16px}
-  .hero{gap:24px}
-}
-@media(min-width:861px) and (max-width:1100px){
-  .page{padding-left:32px;padding-right:32px}
-}
-@media(prefers-reduced-motion:reduce){
-  .carousel img{transition:opacity .2s ease}
-}
+@media(max-height:700px) and (max-width:900px){.page{padding-top:16px}.hero{gap:24px}}
+@media(min-width:901px) and (max-width:1100px){.page{padding-left:32px;padding-right:32px}}
+@media(prefers-reduced-motion:reduce){.carousel img{transition:opacity .2s ease}}
 </style>
 </head>
 <body>
@@ -223,22 +179,21 @@ footer .links a{font-size:.75rem;color:#666;padding:10px 6px;margin:-10px -6px;b
       <li>Seven accent colours, pure black OLED theme</li>
     </ul>
     <div class="cta">
-      <a href="#" class="btn btn-w">
+      <a href="./Comicflow_1.0.0_universal.dmg" class="btn btn-w" download>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
+        Download for Mac
       </a>
-      <!-- <a href="#" class="btn btn-o">Learn More</a> -->
     </div>
   </div>
 
   <div class="right">
     <div class="carousel" id="carousel">
-      <img src="ss-home.png" alt="Home" class="active" width="260" height="520" fetchpriority="high" decoding="async">
-      <img src="ss-search.png" alt="Search" width="260" height="520" decoding="async">
-      <img src="ss-favourites.png" alt="Favourites" width="260" height="520" decoding="async">
-      <img src="ss-series.png" alt="Series" width="260" height="520" decoding="async">
-      <img src="ss-reader.png" alt="Reader" width="260" height="520" decoding="async">
-      <img src="ss-settings.png" alt="Settings" width="260" height="520" decoding="async">
+      <img src="screenshot_1.png" alt="Home" class="active" fetchpriority="high" decoding="async">
+      <img src="screenshot_2.png" alt="Search" decoding="async">
+      <img src="screenshot_3.png" alt="Series" decoding="async">
+      <img src="screenshot_4.png" alt="Reader" decoding="async">
+      <img src="screenshot_5.png" alt="Favourites" decoding="async">
+      <img src="screenshot_6.png" alt="Settings" decoding="async">
     </div>
     <div class="dots" id="dots"></div>
   </div>
@@ -266,7 +221,6 @@ const lbImg = document.getElementById('lb-img');
 let current = 0;
 let timer;
 
-// Build dots
 imgs.forEach((_, i) => {
   const d = document.createElement('button');
   d.className = 'dot' + (i === 0 ? ' active' : '');
@@ -295,7 +249,6 @@ resetTimer();
 if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', resetTimer);
 else if (reduceMotion.addListener) reduceMotion.addListener(resetTimer);
 
-// Click image to open lightbox
 imgs.forEach(img => {
   img.addEventListener('click', () => {
     lbImg.src = img.src;
@@ -303,7 +256,6 @@ imgs.forEach(img => {
   });
 });
 
-// Close lightbox
 lightbox.addEventListener('click', (e) => {
   if (e.target === lightbox || e.target.classList.contains('close')) {
     lightbox.classList.remove('open');
