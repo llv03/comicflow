@@ -1,0 +1,26 @@
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="ComicFlow home">
+      <img class="brand-mark" src="{{ '/assets/img/icon-192.png' | relative_url }}" width="36" height="36" alt="">
+      <span class="brand-word">COMICFLOW</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      {% for item in site.data.nav %}
+      {%- assign href = item.url -%}{%- unless item.external -%}{%- assign href = item.url | relative_url -%}{%- endunless -%}
+      <a class="nav-link{% if item.key and item.key == page.nav_key %} is-active{% endif %}" href="{{ href }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}{% if item.external %}{% include icon.html name="arrow-up-right" size=11 %}{% endif %}</a>
+      {% endfor %}
+    </nav>
+    <a class="btn btn-white btn-sm mac-dl" href="{{ site.mac_download_url }}" download>{% include icon.html name="apple" size=14 %}Download</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span class="i-open">{% include icon.html name="menu" size=22 %}</span>
+      <span class="i-close">{% include icon.html name="x" size=22 %}</span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    {% for item in site.data.nav %}
+    {%- assign href = item.url -%}{%- unless item.external -%}{%- assign href = item.url | relative_url -%}{%- endunless -%}
+    <a class="m-link{% if item.key and item.key == page.nav_key %} is-active{% endif %}" href="{{ href }}"{% if item.external %} target="_blank" rel="noopener"{% endif %}>{{ item.label }}{% if item.external %}{% include icon.html name="arrow-up-right" size=13 %}{% endif %}</a>
+    {% endfor %}
+    <a class="btn btn-white mac-dl m-dl" href="{{ site.mac_download_url }}" download>{% include icon.html name="apple" size=15 %}Download for Mac</a>
+  </div>
+</header>

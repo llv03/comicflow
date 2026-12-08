@@ -1,0 +1,42 @@
+---
+layout: default
+nav_key: features
+title: Features
+---
+<section class="section feat-hero">
+  <div class="wrap heading">
+    <h1 class="h2">Everything ComicFlow can do.</h1>
+    <p class="sub">Browse and read for free, on Mac, web, iPad and phone.</p>
+  </div>
+</section>
+
+{% assign feats = "1-reader|Reader|Read comics in full HD|Big, sharp pages in a distraction free reader, with a server switch so you can keep reading if one server is slow.;2-search|Search|Search across 4 servers|One search, four comic servers. If one is missing a comic, switch servers and keep looking.;3-forum|Community|A forum with comic link embeds|Share a ComicFlow link in a post and it turns into a preview card with the cover, ready to open.;4-chapter|Discussions|Talk about every chapter|Each chapter has its own discussion thread, shared across servers, so readers can swap thoughts right where they read.;5-devices|Everywhere|Mac, web, iPad and phone|The same ComicFlow on your Mac, in any browser, and on iPad and phone, with a layout that fits every screen." | split: ";" %}
+{% for f in feats %}
+{% assign p = f | split: "|" %}
+<section class="section feat-row{% cycle '', ' flip' %}">
+  <div class="wrap feat-grid">
+    <div class="feat-copy">
+      <div class="feat-kicker">{{ p[1] }}</div>
+      <h2 class="h2">{{ p[2] }}</h2>
+      <p class="sub">{{ p[3] }}</p>
+    </div>
+    <div class="feat-media">
+      <img src="{{ '/assets/img/features/' | append: p[0] | append: '-visual.webp' | relative_url }}" srcset="{{ '/assets/img/features/' | append: p[0] | append: '-visual-1x.webp' | relative_url }} 1x, {{ '/assets/img/features/' | append: p[0] | append: '-visual.webp' | relative_url }} 2x" {% if p[0] == '5-devices' %}width="820" height="760"{% else %}width="1198" height="420"{% endif %} alt="{{ p[2] }}" loading="lazy">
+    </div>
+  </div>
+</section>
+{% endfor %}
+
+<section class="section section-cta">
+  <div class="wrap">
+    <div class="card band">
+      <h2 class="h2">Start reading in seconds.</h2>
+      <p class="sub mac-dl-text">Download the Mac app, or read in your browser with no setup.</p>
+      <p class="sub no-mac-text">Read in your browser on any device, with no setup.</p>
+      <div class="cta center">
+        {% include mac-dl.html %}
+        {% include read-online.html %}
+      </div>
+    </div>
+  </div>
+</section>

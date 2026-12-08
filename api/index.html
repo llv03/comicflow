@@ -1,0 +1,215 @@
+---
+layout: default
+nav_key: api
+page_title: API
+description: The ComicFlow REST API. Search comics, get series details and fetch issue pages as JSON with an API key.
+---
+<section class="hero hero-api">
+  <div class="wrap hero-grid api-grid">
+    <div class="hero-left">
+      <span class="tag">{% include icon.html name="code" size=13 %}ComicFlow API</span>
+      <h1 class="display md">Comics data,<br><em>built for developers.</em></h1>
+      <p class="lead">A REST API for comic search, series details and issue pages. Every response is JSON, covers and pages are served from the ComicFlow CDN, and you pick the server per request.</p>
+      <div class="cta">
+        <a class="btn btn-green" href="{{ site.docs_url }}" target="_blank" rel="noopener">{% include icon.html name="book" size=15 %}Read the docs</a>
+        <a class="btn btn-outline" href="{{ site.developers_url }}" target="_blank" rel="noopener">{% include icon.html name="key" size=15 %}Get an API key</a>
+      </div>
+      <div class="stats-row">
+        <div><strong>REST · JSON</strong><span>Predictable responses</span></div>
+        <div><strong>X-API-Key</strong><span>One header to authenticate</span></div>
+        <div><strong>4 servers</strong><span>Pick per request</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="card code-card">
+        <div class="code-bar"><span>Quick start</span><span class="bar-right"><span class="code-tag">curl</span><button class="copy-btn" type="button" aria-label="Copy code">{% include icon.html name="copy" size=14 %}<span class="copy-label">Copy</span></button></span></div>
+<pre class="code"><code><span class="c-blue">curl</span> <span class="c-blue">-G</span> <span class="c-green">"https://api.comicflow.site/v1/comics/search"</span> \
+  <span class="c-blue">-d</span> <span class="c-green">"q=wolverine"</span> \
+  <span class="c-blue">-d</span> <span class="c-green">"server=1"</span> \
+  <span class="c-blue">-H</span> <span class="c-green">"X-API-Key: YOUR_API_KEY"</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight-top">
+  <div class="wrap">
+    <div class="heading">
+      <h2 class="h2">Base URL and authentication</h2>
+      <p class="sub">Send your API key in the <code class="inl">X-API-Key</code> header on every request. Create a key in the <a class="inline-link" href="{{ site.developers_url }}" target="_blank" rel="noopener">developer portal</a>.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card info-card">
+        <div class="icon-box green">{% include icon.html name="link" size=20 %}</div>
+        <h3>Base URL</h3>
+        <div class="inline-code"><code>https://<wbr>api.<wbr>comicflow.<wbr>site/v1</code><button class="copy-btn" type="button" aria-label="Copy base URL">{% include icon.html name="copy" size=14 %}<span class="copy-label">Copy</span></button></div>
+      </div>
+      <div class="card info-card">
+        <div class="icon-box green">{% include icon.html name="key" size=20 %}</div>
+        <h3>Auth header</h3>
+        <div class="inline-code"><code>X-API-Key: YOUR_API_KEY</code><button class="copy-btn" type="button" aria-label="Copy auth header">{% include icon.html name="copy" size=14 %}<span class="copy-label">Copy</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight-top">
+  <div class="wrap">
+    <div class="heading">
+      <h2 class="h2">Endpoints</h2>
+      <p class="sub">The comics endpoints are simple GET requests. IDs are opaque and come from earlier responses.</p>
+    </div>
+    <div class="card list">
+      <div class="ep"><span class="method">GET</span><code class="path">/v1/comics/search?q={q}&amp;server={1-4}</code><span class="ep-d">Search a server for series and issues</span></div>
+      <div class="ep"><span class="method">GET</span><code class="path">/v1/comics/series/{id}</code><span class="ep-d">Series detail: description, genres, publisher, year, status and issues</span></div>
+      <div class="ep"><span class="method">GET</span><code class="path">/v1/comics/issues/{id}</code><span class="ep-d">Issue pages as CDN image URLs</span></div>
+      <div class="ep"><span class="method">GET</span><code class="path">/v1/comics/servers</code><span class="ep-d">Available servers</span></div>
+    </div>
+    <p class="note">The full list, including accounts, favourites and the forum, is in the <a class="inline-link" href="{{ site.docs_url }}" target="_blank" rel="noopener">API docs</a>.</p>
+  </div>
+</section>
+
+<section class="section tight-top">
+  <div class="wrap examples">
+    <div class="heading">
+      <h2 class="h2">Examples</h2>
+      <p class="sub">Three common calls with sample responses. Long IDs and CDN tokens are shortened with “…”.</p>
+    </div>
+
+    <div class="example">
+      <div class="example-head"><span class="method">GET</span><code class="path">/v1/comics/search</code><span class="ep-d">Search a server</span></div>
+      <div class="card code-card split">
+        <div class="code-col">
+          <div class="code-bar"><span>Request</span><span class="bar-right"><span class="code-tag">curl</span><button class="copy-btn" type="button" aria-label="Copy code">{% include icon.html name="copy" size=14 %}<span class="copy-label">Copy</span></button></span></div>
+<pre class="code"><code><span class="c-blue">curl</span> <span class="c-blue">-G</span> <span class="c-green">"https://api.comicflow.site/v1/comics/search"</span> \
+  <span class="c-blue">-d</span> <span class="c-green">"q=wolverine"</span> \
+  <span class="c-blue">-d</span> <span class="c-green">"server=1"</span> \
+  <span class="c-blue">-H</span> <span class="c-green">"X-API-Key: YOUR_API_KEY"</span></code></pre>
+        </div>
+        <div class="code-col">
+          <div class="code-bar"><span>Response</span><span class="code-tag">200 OK</span></div>
+<pre class="code"><code>{
+  <span class="c-purple">"server"</span>: <span class="c-blue">1</span>,
+  <span class="c-purple">"query"</span>: <span class="c-green">"wolverine"</span>,
+  <span class="c-purple">"results"</span>: [
+    {
+      <span class="c-purple">"id"</span>: <span class="c-green">"Y29taWMvV29sdmVyaW5lLTIwMjQ"</span>,
+      <span class="c-purple">"key"</span>: <span class="c-green">"comic/Wolverine-2024"</span>,
+      <span class="c-purple">"link"</span>: <span class="c-green">"https://api.comicflow.site/c/X_mSzCp6f9kG…"</span>,
+      <span class="c-purple">"title"</span>: <span class="c-green">"Wolverine (2024)"</span>,
+      <span class="c-purple">"cover"</span>: <span class="c-green">"https://cdn.comicflow.site/i/YKRW_zkp4A96…"</span>,
+      <span class="c-purple">"kind"</span>: <span class="c-green">"series"</span>
+    },
+    <span class="c-grey">…</span>
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="example-head"><span class="method">GET</span><code class="path">/v1/comics/series/{id}</code><span class="ep-d">Comic detail</span></div>
+      <div class="card code-card split">
+        <div class="code-col">
+          <div class="code-bar"><span>Request</span><span class="bar-right"><span class="code-tag">curl</span><button class="copy-btn" type="button" aria-label="Copy code">{% include icon.html name="copy" size=14 %}<span class="copy-label">Copy</span></button></span></div>
+<pre class="code"><code><span class="c-blue">curl</span> <span class="c-green">"https://api.comicflow.site/v1/comics/series/{id}"</span> \
+  <span class="c-blue">-H</span> <span class="c-green">"X-API-Key: YOUR_API_KEY"</span></code></pre>
+        </div>
+        <div class="code-col">
+          <div class="code-bar"><span>Response</span><span class="code-tag">200 OK</span></div>
+<pre class="code"><code>{
+  <span class="c-purple">"id"</span>: <span class="c-green">"Y29taWMvV29sdmVyaW5lLTIwMjQ"</span>,
+  <span class="c-purple">"key"</span>: <span class="c-green">"comic/Wolverine-2024"</span>,
+  <span class="c-purple">"link"</span>: <span class="c-green">"https://api.comicflow.site/c/X_mSzCp6f9kG…"</span>,
+  <span class="c-purple">"server"</span>: <span class="c-blue">1</span>,
+  <span class="c-purple">"title"</span>: <span class="c-green">"Wolverine (2024)"</span>,
+  <span class="c-purple">"cover"</span>: <span class="c-green">"https://cdn.comicflow.site/i/YKRW_zkp4A96…"</span>,
+  <span class="c-purple">"description"</span>: <span class="c-green">"…"</span>,
+  <span class="c-purple">"genres"</span>: [<span class="c-green">"Action"</span>, <span class="c-green">"Mystery"</span>, <span class="c-green">"Superhero"</span>],
+  <span class="c-purple">"publisher"</span>: <span class="c-green">"Marvel"</span>,
+  <span class="c-purple">"year"</span>: <span class="c-green">"2024"</span>,
+  <span class="c-purple">"status"</span>: <span class="c-green">"Ongoing"</span>,
+  <span class="c-purple">"issueCount"</span>: <span class="c-blue">30</span>,
+  <span class="c-purple">"issues"</span>: [
+    {
+      <span class="c-purple">"id"</span>: <span class="c-green">"Y29taWMvV29sdmVyaW5lLTIwMjQvMzA"</span>,
+      <span class="c-purple">"key"</span>: <span class="c-green">"comic/Wolverine-2024/30"</span>,
+      <span class="c-purple">"link"</span>: <span class="c-green">"https://api.comicflow.site/c/ezLK5J4TEKoc…"</span>,
+      <span class="c-purple">"title"</span>: <span class="c-green">"Wolverine (2024) #30"</span>,
+      <span class="c-purple">"cover"</span>: <span class="c-blue">null</span>
+    },
+    <span class="c-grey">…</span>
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="example-head"><span class="method">GET</span><code class="path">/v1/comics/issues/{id}</code><span class="ep-d">Issue pages</span></div>
+      <div class="card code-card split">
+        <div class="code-col">
+          <div class="code-bar"><span>Request</span><span class="bar-right"><span class="code-tag">curl</span><button class="copy-btn" type="button" aria-label="Copy code">{% include icon.html name="copy" size=14 %}<span class="copy-label">Copy</span></button></span></div>
+<pre class="code"><code><span class="c-blue">curl</span> <span class="c-green">"https://api.comicflow.site/v1/comics/issues/{id}"</span> \
+  <span class="c-blue">-H</span> <span class="c-green">"X-API-Key: YOUR_API_KEY"</span></code></pre>
+        </div>
+        <div class="code-col">
+          <div class="code-bar"><span>Response</span><span class="code-tag">200 OK</span></div>
+<pre class="code"><code>{
+  <span class="c-purple">"id"</span>: <span class="c-green">"Y29taWMvV29sdmVyaW5lLTIwMjQvMzA"</span>,
+  <span class="c-purple">"key"</span>: <span class="c-green">"comic/Wolverine-2024/30"</span>,
+  <span class="c-purple">"link"</span>: <span class="c-green">"https://api.comicflow.site/c/ezLK5J4TEKoc…"</span>,
+  <span class="c-purple">"server"</span>: <span class="c-blue">1</span>,
+  <span class="c-purple">"series"</span>: {
+    <span class="c-purple">"id"</span>: <span class="c-green">"Y29taWMvV29sdmVyaW5lLTIwMjQ"</span>,
+    <span class="c-purple">"key"</span>: <span class="c-green">"comic/Wolverine-2024"</span>,
+    <span class="c-purple">"link"</span>: <span class="c-green">"https://api.comicflow.site/c/X_mSzCp6f9kG…"</span>,
+    <span class="c-purple">"title"</span>: <span class="c-green">"Wolverine (2024)"</span>
+  },
+  <span class="c-purple">"pageCount"</span>: <span class="c-blue">31</span>,
+  <span class="c-purple">"pages"</span>: [
+    <span class="c-green">"https://cdn.comicflow.site/i/2vCfWbojZcW-…"</span>,
+    <span class="c-green">"https://cdn.comicflow.site/i/90Y65wQrkcDx…"</span>,
+    <span class="c-grey">…</span>
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight-top">
+  <div class="wrap">
+    <div class="heading">
+      <h2 class="h2">Rate limits</h2>
+      <p class="sub">Limits apply per app. Every response includes <code class="inl">X-RateLimit-Limit</code>, <code class="inl">X-RateLimit-Remaining</code> and <code class="inl">X-RateLimit-Reset</code> headers for the current minute, plus <code class="inl">X-RateLimit-Daily-*</code> headers. Going over the limit returns <code class="inl">429</code> with <code class="inl">Retry-After</code>.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card info-card">
+        <div class="icon-box green">{% include icon.html name="gauge" size=20 %}</div>
+        <h3>Free plan</h3>
+        <p class="big-num">60 <span>requests / minute</span></p>
+        <p class="big-num">5,000 <span>requests / day</span></p>
+      </div>
+      <div class="card info-card">
+        <div class="icon-box purple">{% include icon.html name="key" size=20 %}</div>
+        <h3>Your limits</h3>
+        <p>Limits belong to your account and apply to all your apps. The <a class="inline-link" href="{{ site.developers_url }}" target="_blank" rel="noopener">developer portal</a> shows your plan and usage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cta">
+  <div class="wrap">
+    <div class="card band">
+      <h2 class="h2">Start building</h2>
+      <p class="sub">Read the docs, then create an app in the developer portal to get your API key.</p>
+      <div class="cta center">
+        <a class="btn btn-green" href="{{ site.docs_url }}" target="_blank" rel="noopener">{% include icon.html name="book" size=15 %}Read the docs</a>
+        <a class="btn btn-outline" href="{{ site.developers_url }}" target="_blank" rel="noopener">{% include icon.html name="key" size=15 %}Developer portal</a>
+      </div>
+    </div>
+  </div>
+</section>

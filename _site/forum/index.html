@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12121a">
+  <title>Forum · ComicFlow</title>
+  <meta name="description" content="Talk comics, together. Start a thread, share a comic and join the discussion in the ComicFlow community.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/playfair-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>
+    // Download for Mac is desktop-only. Hide it on iPhone, iPod, iPad, iPadOS
+    // (reports "MacIntel" but is touch), and Android phones/tablets before paint.
+    (function () {
+      var ua = navigator.userAgent || '';
+      var touchMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+      var mobile = /iPhone|iPod|iPad|Android/i.test(ua) || touchMac ||
+        (/Mobile|Tablet/i.test(ua) && !/Macintosh|Windows NT|X11/i.test(ua));
+      document.documentElement.classList.add(mobile ? 'no-mac-dl' : 'mac-dl-ok');
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="ComicFlow home">
+      <img class="brand-mark" src="/assets/img/icon-192.png" width="36" height="36" alt="">
+      <span class="brand-word">COMICFLOW</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/features/">Features</a>
+      <a class="nav-link" href="https://web.comicflow.site" target="_blank" rel="noopener">Read online<svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+</a>
+      <a class="nav-link" href="/api/">API</a>
+      <a class="nav-link" href="/pricing/">Pricing</a>
+      <a class="nav-link is-active" href="/forum/">Forum</a>
+      
+    </nav>
+    <a class="btn btn-white btn-sm mac-dl" href="/Comicflow_1.0.0_universal.dmg" download><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+Download</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span class="i-open"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+</span>
+      <span class="i-close"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a class="m-link" href="/">Home</a>
+    <a class="m-link" href="/features/">Features</a>
+    <a class="m-link" href="https://web.comicflow.site" target="_blank" rel="noopener">Read online<svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+</a>
+    <a class="m-link" href="/api/">API</a>
+    <a class="m-link" href="/pricing/">Pricing</a>
+    <a class="m-link is-active" href="/forum/">Forum</a>
+    
+    <a class="btn btn-white mac-dl m-dl" href="/Comicflow_1.0.0_universal.dmg" download><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+Download for Mac</a>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="section page-hero center-text forum-hero">
+  <div class="wrap">
+    <span class="tag"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+Community</span>
+    <h1 class="display md">Talk comics,<br><em>together.</em></h1>
+    <p class="lead">Start a thread, share a comic with a link and join the discussion. Sign in on the web to post, reply and like.</p>
+    <div class="cta center">
+      <a class="btn btn-green" href="https://web.comicflow.site" target="_blank" rel="noopener"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+Join the forum</a>
+    </div>
+  </div>
+</section>
+
+<section class="section forum-shot-sec">
+  <div class="wrap">
+    <figure class="browser-frame">
+      <div class="browser-bar" aria-hidden="true">
+        <span class="tl"></span><span class="tl"></span><span class="tl"></span>
+        <span class="browser-url"><svg class="ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></svg>
+web.comicflow.site</span>
+      </div>
+      <img src="/assets/img/forum-post-1180.webp" srcset="/assets/img/forum-post-1180.webp 1180w, /assets/img/forum-post.webp 2352w" sizes="(max-width: 1280px) 100vw, 1200px" width="2352" height="1212" alt="A forum post titled Intro Post by Doomsday (Admin) in the DC community, with a comic link that shows a preview card for The Flash (2023)" loading="lazy">
+    </figure>
+    <figcaption class="shot-caption">A real post in the ComicFlow forum on the web. Paste a comic link and it turns into a preview card.</figcaption>
+    <div class="cta center shot-cta">
+      <a class="btn btn-green" href="https://web.comicflow.site" target="_blank" rel="noopener"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+Join the forum<svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+</a>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="/assets/img/icon-192.png" width="26" height="26" alt="">
+      <span>© 2026 ComicFlow</span>
+    </div>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/features/">Features</a>
+      <a href="https://web.comicflow.site" target="_blank" rel="noopener">Read online</a>
+      <a href="/api/">API</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/forum/">Forum</a>
+      
+      <a href="https://developers.comicflow.site" target="_blank" rel="noopener">Developers</a>
+      <a href="https://developers.comicflow.site/docs" target="_blank" rel="noopener">API docs</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

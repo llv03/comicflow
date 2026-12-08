@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12121a">
+  <title>Pricing · ComicFlow</title>
+  <meta name="description" content="ComicFlow is fully free for now. No paid tiers and no card needed.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/playfair-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>
+    // Download for Mac is desktop-only. Hide it on iPhone, iPod, iPad, iPadOS
+    // (reports "MacIntel" but is touch), and Android phones/tablets before paint.
+    (function () {
+      var ua = navigator.userAgent || '';
+      var touchMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+      var mobile = /iPhone|iPod|iPad|Android/i.test(ua) || touchMac ||
+        (/Mobile|Tablet/i.test(ua) && !/Macintosh|Windows NT|X11/i.test(ua));
+      document.documentElement.classList.add(mobile ? 'no-mac-dl' : 'mac-dl-ok');
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="ComicFlow home">
+      <img class="brand-mark" src="/assets/img/icon-192.png" width="36" height="36" alt="">
+      <span class="brand-word">COMICFLOW</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/features/">Features</a>
+      <a class="nav-link" href="https://web.comicflow.site" target="_blank" rel="noopener">Read online<svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+</a>
+      <a class="nav-link" href="/api/">API</a>
+      <a class="nav-link is-active" href="/pricing/">Pricing</a>
+      <a class="nav-link" href="/forum/">Forum</a>
+      
+    </nav>
+    <a class="btn btn-white btn-sm mac-dl" href="/Comicflow_1.0.0_universal.dmg" download><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+Download</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span class="i-open"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+</span>
+      <span class="i-close"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a class="m-link" href="/">Home</a>
+    <a class="m-link" href="/features/">Features</a>
+    <a class="m-link" href="https://web.comicflow.site" target="_blank" rel="noopener">Read online<svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+</a>
+    <a class="m-link" href="/api/">API</a>
+    <a class="m-link is-active" href="/pricing/">Pricing</a>
+    <a class="m-link" href="/forum/">Forum</a>
+    
+    <a class="btn btn-white mac-dl m-dl" href="/Comicflow_1.0.0_universal.dmg" download><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+Download for Mac</a>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="section page-hero center-text">
+  <div class="wrap">
+    <h1 class="display md">ComicFlow is free,<br><em>for now.</em></h1>
+    <p class="lead">No paid tiers and no card needed. The Mac app, the web reader and the API are all free to use.</p>
+  </div>
+</section>
+
+<section class="section tiers-sec">
+  <div class="wrap">
+    <div class="card free-card">
+      <div class="free-left">
+        <div class="tier-head">
+          <span class="tier-name">Free</span>
+          <span class="pill-hot">Free for now</span>
+        </div>
+        <div class="tier-price"><span class="price">$0</span><span class="per">for everyone, for now</span></div>
+        <p class="tier-desc">Everything ComicFlow offers, at no cost.</p>
+        <div class="cta free-cta">
+          <a class="btn btn-white mac-dl" href="/Comicflow_1.0.0_universal.dmg" download><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+Download for Mac</a>
+
+          <a class="btn btn-green" href="https://web.comicflow.site" target="_blank" rel="noopener">Read online<svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+</a>
+
+        </div>
+      </div>
+      <ul class="free-feats">
+        
+        <li>
+          <span class="feat-check"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+</span>
+          <span><strong>Mac app</strong><span class="feat-text">Download ComicFlow for Mac and read on your desktop.</span></span>
+        </li>
+        
+        <li>
+          <span class="feat-check"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+</span>
+          <span><strong>Web reader</strong><span class="feat-text">Read in your browser at web.comicflow.site, on any device.</span></span>
+        </li>
+        
+        <li>
+          <span class="feat-check"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+</span>
+          <span><strong>Instant search</strong><span class="feat-text">Find any series or issue as you type.</span></span>
+        </li>
+        
+        <li>
+          <span class="feat-check"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+</span>
+          <span><strong>Full screen reader</strong><span class="feat-text">Zoom, page and scroll, and pick up where you left off.</span></span>
+        </li>
+        
+        <li>
+          <span class="feat-check"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+</span>
+          <span><strong>Favourites and sync</strong><span class="feat-text">Save series and sync them across your devices when signed in.</span></span>
+        </li>
+        
+        <li>
+          <span class="feat-check"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+</span>
+          <span><strong>Community forum</strong><span class="feat-text">Start threads, share comics and reply to other readers.</span></span>
+        </li>
+        
+        <li>
+          <span class="feat-check"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+</span>
+          <span><strong>Comic requests</strong><span class="feat-text">Ask for a comic to be added.</span></span>
+        </li>
+        
+        <li>
+          <span class="feat-check"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>
+</span>
+          <span><strong>API access</strong><span class="feat-text">Free for now. See the developer portal for limits.</span></span>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cta">
+  <div class="wrap">
+    <div class="heading"><h2 class="h2">Frequently asked questions</h2></div>
+    <div class="faq">
+      
+      <details class="faq-item" open>
+        <summary>Is ComicFlow really free?<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</summary>
+        <p>Yes. ComicFlow is fully free for now. There are no paid tiers and no card is needed.</p>
+      </details>
+      
+      <details class="faq-item">
+        <summary>Is the API free too?<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</summary>
+        <p>Yes, API access is free for now. Create a key in the developer portal, which also shows the current limits.</p>
+      </details>
+      
+      <details class="faq-item">
+        <summary>What does a server switch do?<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</summary>
+        <p>If a search has no results on one server, you can try another with one click. The reader looks the same either way.</p>
+      </details>
+      
+      <details class="faq-item">
+        <summary>Do I need an account?<svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+</summary>
+        <p>You can browse and read without one. Sign in to sync favourites and continue reading across devices, and to post in the forum.</p>
+      </details>
+      
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="/assets/img/icon-192.png" width="26" height="26" alt="">
+      <span>© 2026 ComicFlow</span>
+    </div>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/features/">Features</a>
+      <a href="https://web.comicflow.site" target="_blank" rel="noopener">Read online</a>
+      <a href="/api/">API</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/forum/">Forum</a>
+      
+      <a href="https://developers.comicflow.site" target="_blank" rel="noopener">Developers</a>
+      <a href="https://developers.comicflow.site/docs" target="_blank" rel="noopener">API docs</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

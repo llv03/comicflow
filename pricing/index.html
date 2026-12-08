@@ -1,0 +1,54 @@
+---
+layout: default
+nav_key: pricing
+page_title: Pricing
+description: ComicFlow is fully free for now. No paid tiers and no card needed.
+---
+{%- assign p = site.data.pricing -%}
+<section class="section page-hero center-text">
+  <div class="wrap">
+    <h1 class="display md">{{ p.headline_1 }}<br><em>{{ p.headline_2 }}</em></h1>
+    <p class="lead">{{ p.lead }}</p>
+  </div>
+</section>
+
+<section class="section tiers-sec">
+  <div class="wrap">
+    <div class="card free-card">
+      <div class="free-left">
+        <div class="tier-head">
+          <span class="tier-name">{{ p.free_card.name }}</span>
+          <span class="pill-hot">Free for now</span>
+        </div>
+        <div class="tier-price"><span class="price">{{ p.free_card.price }}</span><span class="per">{{ p.free_card.note }}</span></div>
+        <p class="tier-desc">{{ p.free_card.desc }}</p>
+        <div class="cta free-cta">
+          {% include mac-dl.html %}
+          {% include read-online.html %}
+        </div>
+      </div>
+      <ul class="free-feats">
+        {% for f in p.free_card.features %}
+        <li>
+          <span class="feat-check">{% include icon.html name="check" size=15 %}</span>
+          <span><strong>{{ f.title }}</strong><span class="feat-text">{{ f.text }}</span></span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cta">
+  <div class="wrap">
+    <div class="heading"><h2 class="h2">Frequently asked questions</h2></div>
+    <div class="faq">
+      {% for f in p.faq %}
+      <details class="faq-item"{% if forloop.first %} open{% endif %}>
+        <summary>{{ f.q }}{% include icon.html name="chevron-down" size=18 %}</summary>
+        <p>{{ f.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>

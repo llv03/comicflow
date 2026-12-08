@@ -1,0 +1,6 @@
+- { label: Home,        url: /,         key: home }
+- { label: Features,    url: /features/, key: features }
+- { label: Read online, url: https://web.comicflow.site, external: true }
+- { label: API,         url: /api/,     key: api }
+- { label: Pricing,     url: /pricing/, key: pricing }
+- { label: Forum,       url: /forum/,   key: forum }

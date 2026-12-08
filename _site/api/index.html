@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12121a">
+  <title>API · ComicFlow</title>
+  <meta name="description" content="The ComicFlow REST API. Search comics, get series details and fetch issue pages as JSON with an API key.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/playfair-900.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script>
+    // Download for Mac is desktop-only. Hide it on iPhone, iPod, iPad, iPadOS
+    // (reports "MacIntel" but is touch), and Android phones/tablets before paint.
+    (function () {
+      var ua = navigator.userAgent || '';
+      var touchMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+      var mobile = /iPhone|iPod|iPad|Android/i.test(ua) || touchMac ||
+        (/Mobile|Tablet/i.test(ua) && !/Macintosh|Windows NT|X11/i.test(ua));
+      document.documentElement.classList.add(mobile ? 'no-mac-dl' : 'mac-dl-ok');
+    })();
+  </script>
+</head>
+<body>
+  <header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="ComicFlow home">
+      <img class="brand-mark" src="/assets/img/icon-192.png" width="36" height="36" alt="">
+      <span class="brand-word">COMICFLOW</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/features/">Features</a>
+      <a class="nav-link" href="https://web.comicflow.site" target="_blank" rel="noopener">Read online<svg class="ico" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+</a>
+      <a class="nav-link is-active" href="/api/">API</a>
+      <a class="nav-link" href="/pricing/">Pricing</a>
+      <a class="nav-link" href="/forum/">Forum</a>
+      
+    </nav>
+    <a class="btn btn-white btn-sm mac-dl" href="/Comicflow_1.0.0_universal.dmg" download><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+Download</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+      <span class="i-open"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>
+</span>
+      <span class="i-close"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a class="m-link" href="/">Home</a>
+    <a class="m-link" href="/features/">Features</a>
+    <a class="m-link" href="https://web.comicflow.site" target="_blank" rel="noopener">Read online<svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+</a>
+    <a class="m-link is-active" href="/api/">API</a>
+    <a class="m-link" href="/pricing/">Pricing</a>
+    <a class="m-link" href="/forum/">Forum</a>
+    
+    <a class="btn btn-white mac-dl m-dl" href="/Comicflow_1.0.0_universal.dmg" download><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+Download for Mac</a>
+  </div>
+</header>
+
+  <main id="main">
+    <section class="hero hero-api">
+  <div class="wrap hero-grid api-grid">
+    <div class="hero-left">
+      <span class="tag"><svg class="ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+ComicFlow API</span>
+      <h1 class="display md">Comics data,<br><em>built for developers.</em></h1>
+      <p class="lead">A REST API for comic search, series details and issue pages. Every response is JSON, covers and pages are served from the ComicFlow CDN, and you pick the server per request.</p>
+      <div class="cta">
+        <a class="btn btn-green" href="https://developers.comicflow.site/docs" target="_blank" rel="noopener"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+Read the docs</a>
+        <a class="btn btn-outline" href="https://developers.comicflow.site" target="_blank" rel="noopener"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+Get an API key</a>
+      </div>
+      <div class="stats-row">
+        <div><strong>REST · JSON</strong><span>Predictable responses</span></div>
+        <div><strong>X-API-Key</strong><span>One header to authenticate</span></div>
+        <div><strong>4 servers</strong><span>Pick per request</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="card code-card">
+        <div class="code-bar"><span>Quick start</span><span class="bar-right"><span class="code-tag">curl</span><button class="copy-btn" type="button" aria-label="Copy code"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+<span class="copy-label">Copy</span></button></span></div>
+<pre class="code"><code><span class="c-blue">curl</span> <span class="c-blue">-G</span> <span class="c-green">"https://api.comicflow.site/v1/comics/search"</span> \
+  <span class="c-blue">-d</span> <span class="c-green">"q=wolverine"</span> \
+  <span class="c-blue">-d</span> <span class="c-green">"server=1"</span> \
+  <span class="c-blue">-H</span> <span class="c-green">"X-API-Key: YOUR_API_KEY"</span></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight-top">
+  <div class="wrap">
+    <div class="heading">
+      <h2 class="h2">Base URL and authentication</h2>
+      <p class="sub">Send your API key in the <code class="inl">X-API-Key</code> header on every request. Create a key in the <a class="inline-link" href="https://developers.comicflow.site" target="_blank" rel="noopener">developer portal</a>.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card info-card">
+        <div class="icon-box green"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+</div>
+        <h3>Base URL</h3>
+        <div class="inline-code"><code>https://<wbr>api.<wbr>comicflow.<wbr>site/v1</code><button class="copy-btn" type="button" aria-label="Copy base URL"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+<span class="copy-label">Copy</span></button></div>
+      </div>
+      <div class="card info-card">
+        <div class="icon-box green"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+</div>
+        <h3>Auth header</h3>
+        <div class="inline-code"><code>X-API-Key: YOUR_API_KEY</code><button class="copy-btn" type="button" aria-label="Copy auth header"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+<span class="copy-label">Copy</span></button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight-top">
+  <div class="wrap">
+    <div class="heading">
+      <h2 class="h2">Endpoints</h2>
+      <p class="sub">The comics endpoints are simple GET requests. IDs are opaque and come from earlier responses.</p>
+    </div>
+    <div class="card list">
+      <div class="ep"><span class="method">GET</span><code class="path">/v1/comics/search?q={q}&amp;server={1-4}</code><span class="ep-d">Search a server for series and issues</span></div>
+      <div class="ep"><span class="method">GET</span><code class="path">/v1/comics/series/{id}</code><span class="ep-d">Series detail: description, genres, publisher, year, status and issues</span></div>
+      <div class="ep"><span class="method">GET</span><code class="path">/v1/comics/issues/{id}</code><span class="ep-d">Issue pages as CDN image URLs</span></div>
+      <div class="ep"><span class="method">GET</span><code class="path">/v1/comics/servers</code><span class="ep-d">Available servers</span></div>
+    </div>
+    <p class="note">The full list, including accounts, favourites and the forum, is in the <a class="inline-link" href="https://developers.comicflow.site/docs" target="_blank" rel="noopener">API docs</a>.</p>
+  </div>
+</section>
+
+<section class="section tight-top">
+  <div class="wrap examples">
+    <div class="heading">
+      <h2 class="h2">Examples</h2>
+      <p class="sub">Three common calls with sample responses. Long IDs and CDN tokens are shortened with “…”.</p>
+    </div>
+
+    <div class="example">
+      <div class="example-head"><span class="method">GET</span><code class="path">/v1/comics/search</code><span class="ep-d">Search a server</span></div>
+      <div class="card code-card split">
+        <div class="code-col">
+          <div class="code-bar"><span>Request</span><span class="bar-right"><span class="code-tag">curl</span><button class="copy-btn" type="button" aria-label="Copy code"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+<span class="copy-label">Copy</span></button></span></div>
+<pre class="code"><code><span class="c-blue">curl</span> <span class="c-blue">-G</span> <span class="c-green">"https://api.comicflow.site/v1/comics/search"</span> \
+  <span class="c-blue">-d</span> <span class="c-green">"q=wolverine"</span> \
+  <span class="c-blue">-d</span> <span class="c-green">"server=1"</span> \
+  <span class="c-blue">-H</span> <span class="c-green">"X-API-Key: YOUR_API_KEY"</span></code></pre>
+        </div>
+        <div class="code-col">
+          <div class="code-bar"><span>Response</span><span class="code-tag">200 OK</span></div>
+<pre class="code"><code>{
+  <span class="c-purple">"server"</span>: <span class="c-blue">1</span>,
+  <span class="c-purple">"query"</span>: <span class="c-green">"wolverine"</span>,
+  <span class="c-purple">"results"</span>: [
+    {
+      <span class="c-purple">"id"</span>: <span class="c-green">"Y29taWMvV29sdmVyaW5lLTIwMjQ"</span>,
+      <span class="c-purple">"key"</span>: <span class="c-green">"comic/Wolverine-2024"</span>,
+      <span class="c-purple">"link"</span>: <span class="c-green">"https://api.comicflow.site/c/X_mSzCp6f9kG…"</span>,
+      <span class="c-purple">"title"</span>: <span class="c-green">"Wolverine (2024)"</span>,
+      <span class="c-purple">"cover"</span>: <span class="c-green">"https://cdn.comicflow.site/i/YKRW_zkp4A96…"</span>,
+      <span class="c-purple">"kind"</span>: <span class="c-green">"series"</span>
+    },
+    <span class="c-grey">…</span>
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="example-head"><span class="method">GET</span><code class="path">/v1/comics/series/{id}</code><span class="ep-d">Comic detail</span></div>
+      <div class="card code-card split">
+        <div class="code-col">
+          <div class="code-bar"><span>Request</span><span class="bar-right"><span class="code-tag">curl</span><button class="copy-btn" type="button" aria-label="Copy code"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+<span class="copy-label">Copy</span></button></span></div>
+<pre class="code"><code><span class="c-blue">curl</span> <span class="c-green">"https://api.comicflow.site/v1/comics/series/{id}"</span> \
+  <span class="c-blue">-H</span> <span class="c-green">"X-API-Key: YOUR_API_KEY"</span></code></pre>
+        </div>
+        <div class="code-col">
+          <div class="code-bar"><span>Response</span><span class="code-tag">200 OK</span></div>
+<pre class="code"><code>{
+  <span class="c-purple">"id"</span>: <span class="c-green">"Y29taWMvV29sdmVyaW5lLTIwMjQ"</span>,
+  <span class="c-purple">"key"</span>: <span class="c-green">"comic/Wolverine-2024"</span>,
+  <span class="c-purple">"link"</span>: <span class="c-green">"https://api.comicflow.site/c/X_mSzCp6f9kG…"</span>,
+  <span class="c-purple">"server"</span>: <span class="c-blue">1</span>,
+  <span class="c-purple">"title"</span>: <span class="c-green">"Wolverine (2024)"</span>,
+  <span class="c-purple">"cover"</span>: <span class="c-green">"https://cdn.comicflow.site/i/YKRW_zkp4A96…"</span>,
+  <span class="c-purple">"description"</span>: <span class="c-green">"…"</span>,
+  <span class="c-purple">"genres"</span>: [<span class="c-green">"Action"</span>, <span class="c-green">"Mystery"</span>, <span class="c-green">"Superhero"</span>],
+  <span class="c-purple">"publisher"</span>: <span class="c-green">"Marvel"</span>,
+  <span class="c-purple">"year"</span>: <span class="c-green">"2024"</span>,
+  <span class="c-purple">"status"</span>: <span class="c-green">"Ongoing"</span>,
+  <span class="c-purple">"issueCount"</span>: <span class="c-blue">30</span>,
+  <span class="c-purple">"issues"</span>: [
+    {
+      <span class="c-purple">"id"</span>: <span class="c-green">"Y29taWMvV29sdmVyaW5lLTIwMjQvMzA"</span>,
+      <span class="c-purple">"key"</span>: <span class="c-green">"comic/Wolverine-2024/30"</span>,
+      <span class="c-purple">"link"</span>: <span class="c-green">"https://api.comicflow.site/c/ezLK5J4TEKoc…"</span>,
+      <span class="c-purple">"title"</span>: <span class="c-green">"Wolverine (2024) #30"</span>,
+      <span class="c-purple">"cover"</span>: <span class="c-blue">null</span>
+    },
+    <span class="c-grey">…</span>
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="example-head"><span class="method">GET</span><code class="path">/v1/comics/issues/{id}</code><span class="ep-d">Issue pages</span></div>
+      <div class="card code-card split">
+        <div class="code-col">
+          <div class="code-bar"><span>Request</span><span class="bar-right"><span class="code-tag">curl</span><button class="copy-btn" type="button" aria-label="Copy code"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+<span class="copy-label">Copy</span></button></span></div>
+<pre class="code"><code><span class="c-blue">curl</span> <span class="c-green">"https://api.comicflow.site/v1/comics/issues/{id}"</span> \
+  <span class="c-blue">-H</span> <span class="c-green">"X-API-Key: YOUR_API_KEY"</span></code></pre>
+        </div>
+        <div class="code-col">
+          <div class="code-bar"><span>Response</span><span class="code-tag">200 OK</span></div>
+<pre class="code"><code>{
+  <span class="c-purple">"id"</span>: <span class="c-green">"Y29taWMvV29sdmVyaW5lLTIwMjQvMzA"</span>,
+  <span class="c-purple">"key"</span>: <span class="c-green">"comic/Wolverine-2024/30"</span>,
+  <span class="c-purple">"link"</span>: <span class="c-green">"https://api.comicflow.site/c/ezLK5J4TEKoc…"</span>,
+  <span class="c-purple">"server"</span>: <span class="c-blue">1</span>,
+  <span class="c-purple">"series"</span>: {
+    <span class="c-purple">"id"</span>: <span class="c-green">"Y29taWMvV29sdmVyaW5lLTIwMjQ"</span>,
+    <span class="c-purple">"key"</span>: <span class="c-green">"comic/Wolverine-2024"</span>,
+    <span class="c-purple">"link"</span>: <span class="c-green">"https://api.comicflow.site/c/X_mSzCp6f9kG…"</span>,
+    <span class="c-purple">"title"</span>: <span class="c-green">"Wolverine (2024)"</span>
+  },
+  <span class="c-purple">"pageCount"</span>: <span class="c-blue">31</span>,
+  <span class="c-purple">"pages"</span>: [
+    <span class="c-green">"https://cdn.comicflow.site/i/2vCfWbojZcW-…"</span>,
+    <span class="c-green">"https://cdn.comicflow.site/i/90Y65wQrkcDx…"</span>,
+    <span class="c-grey">…</span>
+  ]
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section tight-top">
+  <div class="wrap">
+    <div class="heading">
+      <h2 class="h2">Rate limits</h2>
+      <p class="sub">Limits apply per app. Every response includes <code class="inl">X-RateLimit-Limit</code>, <code class="inl">X-RateLimit-Remaining</code> and <code class="inl">X-RateLimit-Reset</code> headers for the current minute, plus <code class="inl">X-RateLimit-Daily-*</code> headers. Going over the limit returns <code class="inl">429</code> with <code class="inl">Retry-After</code>.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card info-card">
+        <div class="icon-box green"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>
+</div>
+        <h3>Free plan</h3>
+        <p class="big-num">60 <span>requests / minute</span></p>
+        <p class="big-num">5,000 <span>requests / day</span></p>
+      </div>
+      <div class="card info-card">
+        <div class="icon-box purple"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+</div>
+        <h3>Your limits</h3>
+        <p>Limits belong to your account and apply to all your apps. The <a class="inline-link" href="https://developers.comicflow.site" target="_blank" rel="noopener">developer portal</a> shows your plan and usage.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cta">
+  <div class="wrap">
+    <div class="card band">
+      <h2 class="h2">Start building</h2>
+      <p class="sub">Read the docs, then create an app in the developer portal to get your API key.</p>
+      <div class="cta center">
+        <a class="btn btn-green" href="https://developers.comicflow.site/docs" target="_blank" rel="noopener"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+Read the docs</a>
+        <a class="btn btn-outline" href="https://developers.comicflow.site" target="_blank" rel="noopener"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
+Developer portal</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+  </main>
+  <footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <img src="/assets/img/icon-192.png" width="26" height="26" alt="">
+      <span>© 2026 ComicFlow</span>
+    </div>
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/features/">Features</a>
+      <a href="https://web.comicflow.site" target="_blank" rel="noopener">Read online</a>
+      <a href="/api/">API</a>
+      <a href="/pricing/">Pricing</a>
+      <a href="/forum/">Forum</a>
+      
+      <a href="https://developers.comicflow.site" target="_blank" rel="noopener">Developers</a>
+      <a href="https://developers.comicflow.site/docs" target="_blank" rel="noopener">API docs</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

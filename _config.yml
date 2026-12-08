@@ -1,0 +1,23 @@
+title: ComicFlow
+description: Comics, clean and fast. Browse, search and read comics with a focused full screen reader, on Mac and on the web.
+url: ""            # e.g. https://<user>.github.io  (leave empty for local)
+baseurl: ""        # e.g. /comicflow-site  if served from a project path
+
+# Put the real .dmg / .zip download link here when it is ready.
+mac_download_url: "/Comicflow_1.0.0_universal.dmg"
+
+web_url: https://web.comicflow.site
+developers_url: https://developers.comicflow.site
+docs_url: https://developers.comicflow.site/docs
+
+markdown: kramdown
+permalink: pretty
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - README.md
+  - .gitignore
+  - shots
+theme: null

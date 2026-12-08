@@ -1,0 +1,32 @@
+---
+layout: default
+nav_key: forum
+page_title: Forum
+description: Talk comics, together. Start a thread, share a comic and join the discussion in the ComicFlow community.
+---
+<section class="section page-hero center-text forum-hero">
+  <div class="wrap">
+    <span class="tag">{% include icon.html name="users" size=13 %}Community</span>
+    <h1 class="display md">Talk comics,<br><em>together.</em></h1>
+    <p class="lead">Start a thread, share a comic with a link and join the discussion. Sign in on the web to post, reply and like.</p>
+    <div class="cta center">
+      <a class="btn btn-green" href="{{ site.web_url }}" target="_blank" rel="noopener">{% include icon.html name="message" size=15 %}Join the forum</a>
+    </div>
+  </div>
+</section>
+
+<section class="section forum-shot-sec">
+  <div class="wrap">
+    <figure class="browser-frame">
+      <div class="browser-bar" aria-hidden="true">
+        <span class="tl"></span><span class="tl"></span><span class="tl"></span>
+        <span class="browser-url">{% include icon.html name="shield" size=12 %}web.comicflow.site</span>
+      </div>
+      <img src="{{ '/assets/img/forum-post-1180.webp' | relative_url }}" srcset="{{ '/assets/img/forum-post-1180.webp' | relative_url }} 1180w, {{ '/assets/img/forum-post.webp' | relative_url }} 2352w" sizes="(max-width: 1280px) 100vw, 1200px" width="2352" height="1212" alt="A forum post titled Intro Post by Doomsday (Admin) in the DC community, with a comic link that shows a preview card for The Flash (2023)" loading="lazy">
+    </figure>
+    <figcaption class="shot-caption">A real post in the ComicFlow forum on the web. Paste a comic link and it turns into a preview card.</figcaption>
+    <div class="cta center shot-cta">
+      <a class="btn btn-green" href="{{ site.web_url }}" target="_blank" rel="noopener">{% include icon.html name="message" size=15 %}Join the forum{% include icon.html name="arrow-up-right" size=14 %}</a>
+    </div>
+  </div>
+</section>

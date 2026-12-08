@@ -1,0 +1,31 @@
+current directory: /Users/vishalvenkat/Documents/Comicflow_website/vendor/bundle/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+/opt/homebrew/opt/ruby/bin/ruby extconf.rb
+creating Makefile
+
+current directory: /Users/vishalvenkat/Documents/Comicflow_website/vendor/bundle/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20261208-68395-ag6w2x sitelibdir\=./.gem.20261208-68395-ag6w2x clean
+
+current directory: /Users/vishalvenkat/Documents/Comicflow_website/vendor/bundle/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20261208-68395-ag6w2x sitelibdir\=./.gem.20261208-68395-ag6w2x
+compiling cparse.c
+In file included from cparse.c:12:
+In file included from /opt/homebrew/Cellar/ruby/3.4.1/include/ruby-3.4.0/ruby.h:38:
+In file included from /opt/homebrew/Cellar/ruby/3.4.1/include/ruby-3.4.0/ruby/ruby.h:28:
+In file included from /opt/homebrew/Cellar/ruby/3.4.1/include/ruby-3.4.0/ruby/internal/arithmetic.h:24:
+In file included from /opt/homebrew/Cellar/ruby/3.4.1/include/ruby-3.4.0/ruby/internal/arithmetic/char.h:29:
+/opt/homebrew/Cellar/ruby/3.4.1/include/ruby-3.4.0/ruby/internal/core/rstring.h:398:24: warning: default initialization of an object of type 'struct RString' with const member leaves the object uninitialized [-Wdefault-const-init-field-unsafe]
+  398 |         struct RString retval;
+      |                        ^
+/opt/homebrew/Cellar/ruby/3.4.1/include/ruby-3.4.0/ruby/internal/core/rbasic.h:86:17: note: member 'klass' declared 'const' here
+   86 |     const VALUE klass;
+      |                 ^
+1 warning generated.
+linking shared-object racc/cparse.bundle
+ld: warning: search path '/opt/homebrew/Cellar/openssl@3/3.4.0/lib' not found
+
+current directory: /Users/vishalvenkat/Documents/Comicflow_website/vendor/bundle/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20261208-68395-ag6w2x sitelibdir\=./.gem.20261208-68395-ag6w2x install
+/usr/bin/install -c -m 0755 cparse.bundle ./.gem.20261208-68395-ag6w2x/racc
+
+current directory: /Users/vishalvenkat/Documents/Comicflow_website/vendor/bundle/ruby/3.4.0/gems/racc-1.8.1/ext/racc/cparse
+make DESTDIR\= sitearchdir\=./.gem.20261208-68395-ag6w2x sitelibdir\=./.gem.20261208-68395-ag6w2x clean

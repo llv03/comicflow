@@ -1,0 +1,37 @@
+# ComicFlow is fully free for now. Edit the text below to change the pricing page.
+headline_1: ComicFlow is free,
+headline_2: for now.
+lead: No paid tiers and no card needed. The Mac app, the web reader and the API are all free to use.
+
+free_card:
+  name: Free
+  price: "$0"
+  note: for everyone, for now
+  desc: Everything ComicFlow offers, at no cost.
+  features:
+    - title: Mac app
+      text: Download ComicFlow for Mac and read on your desktop.
+    - title: Web reader
+      text: Read in your browser at web.comicflow.site, on any device.
+    - title: Instant search
+      text: Find any series or issue as you type.
+    - title: Full screen reader
+      text: Zoom, page and scroll, and pick up where you left off.
+    - title: Favourites and sync
+      text: Save series and sync them across your devices when signed in.
+    - title: Community forum
+      text: Start threads, share comics and reply to other readers.
+    - title: Comic requests
+      text: Ask for a comic to be added.
+    - title: API access
+      text: Free for now. See the developer portal for limits.
+
+faq:
+  - q: Is ComicFlow really free?
+    a: Yes. ComicFlow is fully free for now. There are no paid tiers and no card is needed.
+  - q: Is the API free too?
+    a: Yes, API access is free for now. Create a key in the developer portal, which also shows the current limits.
+  - q: What does a server switch do?
+    a: If a search has no results on one server, you can try another with one click. The reader looks the same either way.
+  - q: Do I need an account?
+    a: You can browse and read without one. Sign in to sync favourites and continue reading across devices, and to post in the forum.
